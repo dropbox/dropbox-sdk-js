@@ -12045,6 +12045,13 @@
       '.tag': 'insufficient_plan';
     }
 
+    /**
+     * Folder contains another shared folder.
+     */
+    export interface PermissionDeniedReasonFolderContainsSharedFolder {
+      '.tag': 'folder_contains_shared_folder';
+    }
+
     export interface PermissionDeniedReasonOther {
       '.tag': 'other';
     }
@@ -12052,7 +12059,7 @@
     /**
      * Possible reasons the user is denied a permission.
      */
-    export type PermissionDeniedReason = PermissionDeniedReasonUserNotSameTeamAsOwner | PermissionDeniedReasonUserNotAllowedByOwner | PermissionDeniedReasonTargetIsIndirectMember | PermissionDeniedReasonTargetIsOwner | PermissionDeniedReasonTargetIsSelf | PermissionDeniedReasonTargetNotActive | PermissionDeniedReasonFolderIsLimitedTeamFolder | PermissionDeniedReasonOwnerNotOnTeam | PermissionDeniedReasonPermissionDenied | PermissionDeniedReasonRestrictedByTeam | PermissionDeniedReasonUserAccountType | PermissionDeniedReasonUserNotOnTeam | PermissionDeniedReasonFolderIsInsideSharedFolder | PermissionDeniedReasonRestrictedByParentFolder | PermissionDeniedReasonInsufficientPlan | PermissionDeniedReasonOther;
+    export type PermissionDeniedReason = PermissionDeniedReasonUserNotSameTeamAsOwner | PermissionDeniedReasonUserNotAllowedByOwner | PermissionDeniedReasonTargetIsIndirectMember | PermissionDeniedReasonTargetIsOwner | PermissionDeniedReasonTargetIsSelf | PermissionDeniedReasonTargetNotActive | PermissionDeniedReasonFolderIsLimitedTeamFolder | PermissionDeniedReasonOwnerNotOnTeam | PermissionDeniedReasonPermissionDenied | PermissionDeniedReasonRestrictedByTeam | PermissionDeniedReasonUserAccountType | PermissionDeniedReasonUserNotOnTeam | PermissionDeniedReasonFolderIsInsideSharedFolder | PermissionDeniedReasonRestrictedByParentFolder | PermissionDeniedReasonInsufficientPlan | PermissionDeniedReasonFolderContainsSharedFolder | PermissionDeniedReasonOther;
 
     /**
      * Removes all self-removable access from a file or folder. For folders:
@@ -13818,11 +13825,25 @@
       '.tag': 'too_many_files';
     }
 
+    /**
+     * This shared folder is inside another shared folder
+     */
+    export interface UnshareFolderErrorFolderIsInsideSharedFolder {
+      '.tag': 'folder_is_inside_shared_folder';
+    }
+
+    /**
+     * This shared folder contains another shared folder.
+     */
+    export interface UnshareFolderErrorFolderContainsSharedFolder {
+      '.tag': 'folder_contains_shared_folder';
+    }
+
     export interface UnshareFolderErrorOther {
       '.tag': 'other';
     }
 
-    export type UnshareFolderError = UnshareFolderErrorAccessError | UnshareFolderErrorTeamFolder | UnshareFolderErrorNoPermission | UnshareFolderErrorTooManyFiles | UnshareFolderErrorOther;
+    export type UnshareFolderError = UnshareFolderErrorAccessError | UnshareFolderErrorTeamFolder | UnshareFolderErrorNoPermission | UnshareFolderErrorTooManyFiles | UnshareFolderErrorFolderIsInsideSharedFolder | UnshareFolderErrorFolderContainsSharedFolder | UnshareFolderErrorOther;
 
     /**
      * Arguments for updateFileMember().
