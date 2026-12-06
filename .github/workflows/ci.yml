@@ -64,7 +64,7 @@ jobs:
           role-to-assume: arn:aws:iam::082972943155:role/oidc-github-dropbox-dropbox-sdk-js-repo
           aws-region: us-west-2
       - name: Get integration credentials from AWS Secrets Manager
-        uses: aws-actions/aws-secretsmanager-get-secrets@v3
+        uses: aws-actions/aws-secretsmanager-get-secrets@v4
         with:
           secret-ids: |
             CREDS,api-sdk-integration-test-creds
