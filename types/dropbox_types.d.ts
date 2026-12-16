@@ -7728,6 +7728,10 @@
        * What to extract, and that extraction's options. Required.
        */
       extract_type: ExtractType;
+      /**
+       * Defaults to .
+       */
+      url_file_type?: string;
     }
 
     /**
@@ -7892,6 +7896,8 @@
      * as well. - Other URLs are fetched by Dropbox's servers, so they must be
      * reachable from the public internet -- not only from the calling
      * application's network -- and must point at a supported file extension.
+     * `extract_async` also takes the file type separately, for a URL whose path
+     * has no extension.
      */
     export interface FileIdOrUrlUrl {
       '.tag': 'url';
