@@ -339,6 +339,32 @@ describe('DropboxAuth', () => {
       chai.assert.equal('https://api.dropboxapi.com/oauth2/token?grant_type=authorization_code&code=bar&client_id=foo&client_secret=bar', path);
     });
 
+    it('URL-encodes the query parameters of the fetch request', () => {
+      const dbxAuth = new DropboxAuth({
+        clientId: 'cli&ent',
+        clientSecret: 'sec=ret',
+      });
+
+      const fetchSpy = sinon.spy(dbxAuth, 'fetch');
+      dbxAuth.getAccessTokenFromCode('https://example.com/callback?x=1', 'co#de');
+      const path = dbxAuth.fetch.getCall(0).args[0];
+      chai.assert.isTrue(fetchSpy.calledOnce);
+      chai.assert.equal('https://api.dropboxapi.com/oauth2/token?grant_type=authorization_code&code=co%23de&client_id=cli%26ent&client_secret=sec%3Dret&redirect_uri=https%3A%2F%2Fexample.com%2Fcallback%3Fx%3D1', path);
+    });
+
+    it('URL-encodes the PKCE code verifier of the fetch request', () => {
+      const dbxAuth = new DropboxAuth({
+        clientId: 'foo',
+      });
+      dbxAuth.setCodeVerifier('a+b/c=');
+
+      const fetchSpy = sinon.spy(dbxAuth, 'fetch');
+      dbxAuth.getAccessTokenFromCode('foo', 'bar');
+      const path = dbxAuth.fetch.getCall(0).args[0];
+      chai.assert.isTrue(fetchSpy.calledOnce);
+      chai.assert.equal('https://api.dropboxapi.com/oauth2/token?grant_type=authorization_code&code=bar&client_id=foo&code_verifier=a%2Bb%2Fc%3D&redirect_uri=foo', path);
+    });
+
     it('sets the correct headers for fetch request', () => {
       const dbxAuth = new DropboxAuth({
         clientId: 'foo',
@@ -502,6 +528,21 @@ describe('DropboxAuth', () => {
         const testScopeUrl = `${testRefreshUrl}&scope=files.metadata.read`;
         chai.assert.equal(refreshUrl, testScopeUrl);
         chai.assert.equal(headers['Content-Type'], 'application/json');
+      });
+
+      it('URL-encodes the query parameters of the refresh url', () => {
+        const dbxAuth = new DropboxAuth({
+          clientId: 'cli&ent',
+          clientSecret: 'sec=ret',
+          refreshToken: 'ref+resh',
+          dataOnBody,
+        });
+
+        const fetchSpy = sinon.spy(dbxAuth, 'fetch');
+        dbxAuth.refreshAccessToken(['files.metadata.read', 'account_info.read']);
+        chai.assert.isTrue(fetchSpy.calledOnce);
+        const refreshUrl = dbxAuth.fetch.getCall(0).args[0];
+        chai.assert.equal('https://api.dropboxapi.com/oauth2/token?grant_type=refresh_token&refresh_token=ref%2Bresh&client_id=cli%26ent&client_secret=sec%3Dret&scope=files.metadata.read%20account_info.read', refreshUrl);
       });
     });
   });
