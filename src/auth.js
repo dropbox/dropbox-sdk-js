@@ -292,19 +292,19 @@ export default class DropboxAuth {
     }
     let path = OAuth2TokenUrl(this.domain, this.domainDelimiter);
     path += '?grant_type=authorization_code';
-    path += `&code=${code}`;
-    path += `&client_id=${clientId}`;
+    path += `&code=${encodeURIComponent(code)}`;
+    path += `&client_id=${encodeURIComponent(clientId)}`;
 
     if (clientSecret) {
-      path += `&client_secret=${clientSecret}`;
+      path += `&client_secret=${encodeURIComponent(clientSecret)}`;
     } else {
       if (!this.codeVerifier) {
         throw new Error('You must use PKCE when generating the authorization URL to not include a client secret');
       }
-      path += `&code_verifier=${this.codeVerifier}`;
+      path += `&code_verifier=${encodeURIComponent(this.codeVerifier)}`;
     }
     if (redirectUri) {
-      path += `&redirect_uri=${redirectUri}`;
+      path += `&redirect_uri=${encodeURIComponent(redirectUri)}`;
     }
 
     const fetchOptions = {
@@ -368,13 +368,14 @@ export default class DropboxAuth {
 
       fetchOptions.body = body;
     } else {
-      refreshUrl += `?grant_type=refresh_token&refresh_token=${this.getRefreshToken()}`;
-      refreshUrl += `&client_id=${clientId}`;
+      const refreshToken = encodeURIComponent(this.getRefreshToken());
+      refreshUrl += `?grant_type=refresh_token&refresh_token=${refreshToken}`;
+      refreshUrl += `&client_id=${encodeURIComponent(clientId)}`;
       if (clientSecret) {
-        refreshUrl += `&client_secret=${clientSecret}`;
+        refreshUrl += `&client_secret=${encodeURIComponent(clientSecret)}`;
       }
       if (scope) {
-        refreshUrl += `&scope=${scope.join(' ')}`;
+        refreshUrl += `&scope=${encodeURIComponent(scope.join(' '))}`;
       }
     }
 
